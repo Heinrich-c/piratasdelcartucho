@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 60" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="seaBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b99a6d" stop-opacity="0.88" />
+      <stop offset="65%" stop-color="#9a784d" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#87663d" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M0,24 C30,10 60,10 90,24 C120,38 150,38 180,24 C210,10 240,10 270,24 C300,38 330,38 360,24 L360,60 L0,60 Z"
+    fill="url(#seaBack)"
+  />
+  <path
+    d="M0,24 C30,10 60,10 90,24 C120,38 150,38 180,24 C210,10 240,10 270,24 C300,38 330,38 360,24"
+    fill="none"
+    stroke="#f3e7ce"
+    stroke-width="2"
+    stroke-opacity="0.72"
+  />
+  <path
+    d="M0,33 C28,23 62,23 90,33 C118,43 152,43 180,33 C208,23 242,23 270,33 C298,43 332,43 360,33"
+    fill="none"
+    stroke="#5a3d27"
+    stroke-width="1"
+    stroke-opacity="0.3"
+  />
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 48" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="seaFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9c774a" stop-opacity="0.95" />
+      <stop offset="58%" stop-color="#7e5b34" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#6d4d2a" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M0,20 C20,6 40,6 60,20 C80,34 100,34 120,20 C140,6 160,6 180,20 C200,34 220,34 240,20 C260,6 280,6 300,20 C320,34 340,34 360,20 L360,48 L0,48 Z"
+    fill="url(#seaFront)"
+  />
+  <path
+    d="M0,20 C20,6 40,6 60,20 C80,34 100,34 120,20 C140,6 160,6 180,20 C200,34 220,34 240,20 C260,6 280,6 300,20 C320,34 340,34 360,20"
+    fill="none"
+    stroke="#f8eed8"
+    stroke-width="2.2"
+    stroke-opacity="0.9"
+    stroke-linecap="round"
+  />
+  <path
+    d="M16,28 C34,20 50,20 68,28 M136,28 C154,20 170,20 188,28 M256,28 C274,20 290,20 308,28"
+    fill="none"
+    stroke="#e7d4b6"
+    stroke-width="1.2"
+    stroke-opacity="0.52"
+    stroke-linecap="round"
+  />
+  <path
+    d="M72,34 C88,29 102,29 118,34 M192,34 C208,29 222,29 238,34 M312,34 C328,29 342,29 358,34"
+    fill="none"
+    stroke="#4a311c"
+    stroke-width="1"
+    stroke-opacity="0.4"
+    stroke-linecap="round"
+  />
+</svg>

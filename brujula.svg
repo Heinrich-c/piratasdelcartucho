@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="108" height="108" fill="none" stroke="#76583d" stroke-width="1.2">
+  <circle cx="60" cy="60" r="52" stroke-opacity="0.45" />
+  <circle cx="60" cy="60" r="46" stroke-dasharray="1 4" stroke-opacity="0.55" />
+  <circle cx="60" cy="60" r="14" stroke-opacity="0.4" />
+  <path d="M60 4 L64 56 L116 60 L64 64 L60 116 L56 64 L4 60 L56 56 Z" fill="#76583d" fill-opacity="0.08" />
+  <path d="M22 22 L60 54 L98 22 L66 60 L98 98 L60 66 L22 98 L54 60 Z" stroke-opacity="0.35" />
+  <text x="60" y="18" text-anchor="middle" font-size="9" fill="#76583d" font-family="serif" letter-spacing="1">N</text>
+  <text x="60" y="109" text-anchor="middle" font-size="9" fill="#76583d" font-family="serif" letter-spacing="1">S</text>
+  <text x="108" y="63" text-anchor="middle" font-size="9" fill="#76583d" font-family="serif" letter-spacing="1">E</text>
+  <text x="12" y="63" text-anchor="middle" font-size="9" fill="#76583d" font-family="serif" letter-spacing="1">O</text>
+</svg>
