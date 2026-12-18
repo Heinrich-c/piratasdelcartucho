@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piratas del Cartucho - Cotizador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="map-desk">
+    <div class="book-cover">
+      <span class="brass-corner brass-tl" aria-hidden="true"></span>
+      <span class="brass-corner brass-tr" aria-hidden="true"></span>
+      <span class="brass-corner brass-bl" aria-hidden="true"></span>
+      <span class="brass-corner brass-br" aria-hidden="true"></span>
+
+      <div class="book-edge book-edge-left" aria-hidden="true"></div>
+      <div class="book-edge book-edge-right" aria-hidden="true"></div>
+
+      <div class="book-spread">
+        <!-- Página izquierda (Verso): Portada y carga del PDF -->
+        <div class="page page-left">
+          <div class="page-frame">
+            <header class="header">
+              <div class="brand-emblem ship-scene" aria-hidden="true">
+                <div class="waves-mask">
+                  <div class="waves-track waves-back"></div>
+                </div>
+                <img class="ship-img" src="webp/BarcoAColor_Sin_olas.webp" alt="" />
+                <div class="waves-mask">
+                  <div class="waves-track waves-front"></div>
+                </div>
+              </div>
+              <p class="eyebrow">Centro de Copiado</p>
+              <h1>PIRATAS DEL CARTUCHO</h1>
+              <div class="ornament-rule" aria-hidden="true">
+                <span></span>
+                <span class="ornament-diamond">✦</span>
+                <span></span>
+              </div>
+              <p class="subtitle">Cargá tu archivo pdf para calcular el precio y encargar tu libro.</p>
+            </header>
+
+            <!-- Paso 1: Carga de archivo PDF -->
+            <section class="card" aria-labelledby="upload-title">
+              <h2 id="upload-title">
+                <span class="chapter-num">I.</span> Cargar archivo PDF
+              </h2>
+
+              <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Arrastrar un archivo pdf o elegir desde el equipo">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <img src="svg/icono-subir.svg" alt="" width="38" height="38" />
+                </div>
+                <p class="dropzone-text">ARRASTRA TU ARCHIVO PDF ACA</p>
+                <p class="dropzone-sub">— o —</p>
+                <label for="pdf-input" class="btn btn-secondary">Elegir archivo</label>
+                <input id="pdf-input" type="file" accept="application/pdf,.pdf" hidden />
+              </div>
+
+              <p id="status-message" class="status-message hidden" role="status" aria-live="polite"></p>
+
+              <div id="file-info" class="file-info hidden">
+                <div class="file-info-row">
+                  <span class="label">Archivo:</span>
+                  <span id="file-name">-</span>
+                </div>
+                <div class="file-info-row">
+                  <span class="label">Tamaño:</span>
+                  <span id="file-size">-</span>
+                </div>
+                <div class="file-info-row">
+                  <span class="label">Cantidad de páginas:</span>
+                  <span id="file-pages">-</span>
+                </div>
+                <button id="change-file-btn" type="button" class="link-btn">Cambiar archivo</button>
+              </div>
+
+              <div id="manual-pages-box" class="manual-pages-box hidden">
+                <label for="manual-pages-input">No se pudo leer la cantidad de páginas automáticamente. Ingresala manualmente:</label>
+                <div class="manual-pages-row">
+                  <input id="manual-pages-input" type="number" min="1" step="1" placeholder="Ej: 120" />
+                  <button id="manual-pages-btn" type="button" class="btn btn-secondary">Calcular</button>
+                </div>
+              </div>
+            </section>
+
+            <footer class="folio" aria-hidden="true">— I —</footer>
+          </div>
+        </div>
+
+        <!-- Lomo / pliegue central -->
+        <div class="book-spine" aria-hidden="true">
+          <span class="ribbon-bookmark"></span>
+        </div>
+
+        <!-- Página derecha (Recto): Cotización, pedido y confirmación -->
+        <div class="page page-right">
+          <div class="page-frame">
+            <div class="empty-ledger-note" aria-hidden="true">
+              <div class="compass-watermark">
+                <img src="svg/brujula.svg" alt="" width="108" height="108" />
+              </div>
+              <p class="ledger-note-title">Libro de Cotizaciones</p>
+              <div class="ornament-rule compact">
+                <span></span>
+                <span class="ornament-diamond">✦</span>
+                <span></span>
+              </div>
+              <p class="ledger-note-text">
+                Aguardando...
+              </p>
+              <ul class="ledger-steps">
+                <li><strong>I.</strong> Arrastra o elegi tu pdf.</li>
+                <li><strong>II.</strong> Elegí simple o doble faz.</li>
+                <li><strong>III.</strong> Retirá en puerto o pedí envío.</li>
+              </ul>
+            </div>
+
+            <!-- Paso 2: Precio calculado -->
+            <section id="quote-section" class="card hidden" aria-labelledby="quote-title">
+              <h2 id="quote-title">
+                <span class="chapter-num">II.</span> Precio estimado
+              </h2>
+
+              <fieldset class="form-group radio-group">
+                <legend>Tipo de impresión</legend>
+                <label class="radio-option">
+                  <input type="radio" name="faz" value="simple" checked />
+                  <span>Simple faz <span id="simple-rate-label" class="rate-tag"></span></span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="faz" value="doble" />
+                  <span>Doble faz <span id="doble-rate-label" class="rate-tag"></span></span>
+                </label>
+              </fieldset>
+
+              <div class="price-summary">
+                <div class="price-row">
+                  <span>Páginas detectadas</span>
+                  <span id="quote-pages">0</span>
+                </div>
+                <div class="price-row">
+                  <span>Hojas a imprimir</span>
+                  <span id="quote-sheets">0</span>
+                </div>
+                <div class="price-row">
+                  <span>Precio por página</span>
+                  <span id="quote-unit-price">$0</span>
+                </div>
+                <div class="price-row price-total">
+                  <span>Total impresión</span>
+                  <span id="quote-subtotal">$0</span>
+                </div>
+              </div>
+
+              <button id="start-order-btn" type="button" class="btn btn-primary btn-block">
+                Encargar libro
+              </button>
+            </section>
+
+            <!-- Paso 3: Datos del cliente -->
+            <section id="order-section" class="card hidden" aria-labelledby="order-title">
+              <div class="ornament-rule section-divider" aria-hidden="true">
+                <span></span>
+                <span class="ornament-diamond">✦</span>
+                <span></span>
+              </div>
+              <h2 id="order-title">
+                <span class="chapter-num">III.</span> Datos para el pedido
+              </h2>
+
+              <form id="order-form" novalidate>
+                <div class="form-group">
+                  <label for="customer-name">Nombre y apellido</label>
+                  <input id="customer-name" name="nombre" type="text" placeholder="Tu nombre" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="customer-phone">Número de celular (WhatsApp)</label>
+                  <input id="customer-phone" name="whatsapp" type="tel" placeholder="Ej: 11 1234-5678" required />
+                </div>
+
+                <fieldset class="form-group radio-group">
+                  <legend>Modalidad de entrega</legend>
+                  <label class="radio-option">
+                    <input type="radio" name="entrega" value="retira" checked />
+                    <span>Retira en el local (sin costo)</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="entrega" value="envio" />
+                    <span>Envío a domicilio</span>
+                  </label>
+                </fieldset>
+
+                <div id="address-group" class="form-group hidden">
+                  <label for="customer-address">Domicilio</label>
+                  <input id="customer-address" name="domicilio" type="text" placeholder="Calle, altura, piso/depto, localidad" />
+                </div>
+
+                <div class="price-summary order-summary">
+                  <div class="price-row">
+                    <span>Subtotal impresión</span>
+                    <span id="order-subtotal">$0</span>
+                  </div>
+                  <div id="shipping-row" class="price-row hidden">
+                    <span>Precio de envío</span>
+                    <span id="order-shipping">$0</span>
+                  </div>
+                  <div class="price-row price-total">
+                    <span>Total a pagar</span>
+                    <span id="order-total">$0</span>
+                  </div>
+                </div>
+
+                <p id="form-error" class="error-message hidden" role="alert"></p>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  Confirmar pedido
+                </button>
+              </form>
+            </section>
+
+            <!-- Confirmación -->
+            <section id="confirmation-section" class="card hidden" aria-labelledby="confirmation-title">
+              <div class="ornament-rule section-divider" aria-hidden="true">
+                <span></span>
+                <span class="ornament-diamond">✦</span>
+                <span></span>
+              </div>
+              <h2 id="confirmation-title">Pedido registrado</h2>
+              <p class="confirmation-intro">Estos son los datos asentados de tu encargo:</p>
+              <div id="confirmation-details" class="confirmation-details"></div>
+              <button id="new-order-btn" type="button" class="btn btn-secondary btn-block">
+                Cargar otro archivo
+              </button>
+            </section>
+
+            <footer class="folio" aria-hidden="true">— II —</footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="tarifas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
