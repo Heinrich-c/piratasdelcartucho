@@ -82,7 +82,11 @@ body::before {
   left: 0;
   /* 3 repeticiones exactas a altura completa (1729 / 576) para loop sin cortes */
   width: calc(100vh * 1729 / 576 * 3);
-  background: url("./webp/Fondo.webp") repeat-x left top / calc(100% / 3) 100%;
+  background-color: transparent;
+  background-image: url("./webp/Fondo.webp");
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: calc(100% / 3) 100%;
   animation: scroll-map var(--map-scroll-duration) linear infinite;
   will-change: transform;
   pointer-events: none;
